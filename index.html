@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totem de Pedidos da Cantina – IFMS Ponta Porã</title>
+<meta name="claude:search" content="Apresentação em slides sobre um protótipo de totem de autoatendimento para pedidos na cantina de um campus de instituto federal. Três slides: dois cards explicando o problema e a solução, um vídeo de demonstração e um áudio. Visual em verde escuro com um ticket amarelo de pedido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0B3B25;      /* fundo, verde institucional bem escuro */
+  --verde-2:#145233;
+  --verde-vivo:#2DBE60;
+  --ticket:#FFC83D;     /* papel térmico do ticket */
+  --tinta:#17130A;
+  --branco:#F6F8F4;
+  --mudo:#9CB8A7;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--verde);color:var(--branco);font-family:var(--body);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ticket);outline-offset:3px}
+
+/* ---------- palco ---------- */
+.deck{position:fixed;inset:0;display:flex;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.slide{flex:0 0 100vw;height:100dvh;overflow-y:auto;padding:clamp(18px,2.6vw,40px) clamp(20px,5vw,84px) 104px;display:flex;flex-direction:column}
+.slide>*{width:100%;max-width:1280px;margin-inline:auto}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-vivo);display:flex;gap:.8em;align-items:center}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--verde-vivo)}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.98}
+h1{font-size:clamp(2rem,3.8vw,3.2rem);margin-top:.4em}
+h1 em{font-style:normal;color:var(--ticket)}
+h2{font-size:clamp(1.8rem,3.6vw,3rem)}
+.sub{color:var(--mudo);font-size:clamp(1rem,1.4vw,1.2rem);margin-top:.9em;max-width:60ch}
+
+/* ---------- slide 1: dois cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,2vw,28px);margin-top:clamp(16px,2vw,26px);flex:none}
+.card{border-radius:26px;padding:clamp(20px,2.2vw,32px);position:relative}
+.card h3{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.01em;margin:.4em 0 .5em;line-height:1.05}
+.card p{line-height:1.55;color:#D5E4DA;font-size:clamp(.98rem,1.25vw,1.12rem)}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+
+.c-problema{background:var(--verde-2);border:1px solid #1f6b45}
+.c-problema .tag{color:#FF8F7A}
+.fila{display:flex;gap:6px;margin:1.4em 0 1.2em;align-items:flex-end}
+.fila i{width:18px;border-radius:9px 9px 3px 3px;background:#2c7a52;display:block}
+.fila i:nth-child(odd){background:#3a9065}
+.fila i.x{background:#FF8F7A}
+.lista{list-style:none;padding:0;display:grid;gap:.7em;margin-top:1em}
+.lista li{display:flex;gap:.7em;line-height:1.4;color:#D5E4DA;font-size:clamp(.95rem,1.15vw,1.05rem)}
+.lista li::before{content:"×";font-family:var(--mono);font-weight:700;color:#FF8F7A}
+
+.c-solucao{background:var(--branco);color:var(--tinta);display:grid;align-content:start;grid-template-columns:1.1fr .9fr;gap:clamp(16px,2vw,30px);align-items:start}
+.c-solucao .tag{color:#117a3d}
+.c-solucao p{color:#34402F}
+.passos{list-style:none;padding:0;display:grid;gap:.4em;margin-top:.7em;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:.7em;align-items:baseline;font-size:clamp(.92rem,1.1vw,1.02rem);line-height:1.35;color:#22301F}
+.passos li::before{content:counter(p);font-family:var(--mono);font-weight:700;font-size:.8rem;background:var(--verde);color:var(--ticket);border-radius:50%;width:1.7em;height:1.7em;display:grid;place-items:center;flex:none;transform:translateY(.2em)}
+.painel{grid-column:1/-1;margin-top:0;padding:.8em 1em;border-radius:14px;background:#E3EDE5;font-size:.92rem;line-height:1.4;color:#22301F}
+.painel b{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.2em;color:#117a3d}
+
+/* assinatura: o ticket */
+.ticket{background:var(--ticket);color:var(--tinta);font-family:var(--mono);padding:22px 20px 26px;position:relative;transform:rotate(2.5deg);box-shadow:0 18px 40px rgba(0,0,0,.28);
+  --dente:radial-gradient(circle at 50% 100%,transparent 6px,#000 6.5px);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,radial-gradient(circle at 50% 0,transparent 6px,#000 6.5px) bottom/16px 9px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,radial-gradient(circle at 50% 0,transparent 6px,#000 6.5px) bottom/16px 9px repeat-x;
+  animation:flutua 5s ease-in-out infinite}
+@keyframes flutua{50%{transform:rotate(1.2deg) translateY(-5px)}}
+.ticket small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.ticket .num{font-size:clamp(2.6rem,4.6vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin:.15em 0 .3em}
+.ticket hr{border:0;border-top:2px dashed rgba(23,19,10,.45);margin:.8em 0}
+.ticket .l{display:flex;justify-content:space-between;font-size:.8rem;gap:1em;margin:.25em 0}
+.bio{display:inline-flex;gap:.5em;align-items:center;margin-top:.9em;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.bio svg{width:22px;height:22px}
+
+/* ---------- slides de mídia ---------- */
+.midia{display:flex;flex-direction:column}
+.midia header{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;flex-wrap:wrap}
+.moldura{margin-top:clamp(16px,2.2vw,28px);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.4);border:1px solid #1f6b45;aspect-ratio:16/9;max-height:calc(100dvh - 270px);margin-inline:auto;width:min(100%,calc((100dvh - 270px)*16/9))}
+.moldura video{width:100%;height:100%;display:block;background:#000}
+
+.player{margin:clamp(20px,3vw,40px) auto 0;background:var(--verde-2);border:1px solid #1f6b45;border-radius:28px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:center;max-width:980px}
+.play{width:clamp(72px,9vw,112px);aspect-ratio:1;border-radius:50%;border:0;background:var(--ticket);color:var(--tinta);display:grid;place-items:center;transition:transform .2s}
+.play:hover{transform:scale(1.06)}
+.play svg{width:42%;height:42%}
+.onda{display:flex;align-items:center;gap:3px;height:76px}
+.onda i{flex:1;background:#2c7a52;border-radius:3px;min-height:6px;transition:background .2s}
+.onda i.on{background:var(--ticket)}
+.barra{height:6px;background:#0d3a25;border-radius:6px;margin-top:14px;cursor:pointer;position:relative}
+.barra b{position:absolute;inset:0 auto 0 0;background:var(--ticket);border-radius:6px;width:0}
+.tempo{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.8rem;color:var(--mudo);margin-top:10px}
+.player h3{font-family:var(--display);font-size:clamp(1.15rem,1.8vw,1.5rem);margin-bottom:14px;line-height:1.15}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,5vw,84px);background:linear-gradient(transparent,rgba(5,30,19,.92) 60%);z-index:5}
+.dots{display:flex;gap:10px}
+.dots button{border:0;background:#2c7a52;width:34px;height:6px;border-radius:6px;padding:0;transition:.3s}
+.dots button[aria-current=true]{background:var(--ticket);width:56px}
+.seta{width:48px;height:48px;border-radius:50%;border:1.5px solid #2c7a52;background:rgba(11,59,37,.8);display:grid;place-items:center}
+.seta:hover:not(:disabled){background:var(--ticket);color:var(--tinta);border-color:var(--ticket)}
+.seta:disabled{opacity:.3;cursor:default}
+.seta svg{width:20px;height:20px}
+.contador{font-family:var(--mono);font-size:.78rem;color:var(--mudo);letter-spacing:.1em}
+
+/* entrada dos elementos do slide ativo */
+.slide .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.slide.ativo .rv{opacity:1;transform:none}
+.slide.ativo .rv:nth-child(2){transition-delay:.15s}
+.slide.ativo .rv:nth-child(3){transition-delay:.3s}
+
+@media (max-width:860px){
+  .cards{grid-template-columns:1fr}
+  .c-solucao{grid-template-columns:1fr}
+  .ticket{max-width:260px;margin:0 auto}
+  .moldura{max-height:none;width:100%}
+  .player{grid-template-columns:1fr;text-align:left}
+  .contador{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .deck,.slide .rv{transition:none}.ticket{animation:none}
+}
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- 1 · O que é -->
+  <section class="slide ativo" aria-label="O que é">
+    <div class="rv">
+      <div class="eyebrow">IFMS Campus Ponta Porã · Projeto</div>
+      <h1>Totem de pedidos <em>da cantina</em></h1>
+      <p class="sub">Uma tela de toque na escola, onde o aluno faz o pedido sozinho, antes do intervalo.</p>
+    </div>
+
+    <div class="cards rv">
+      <article class="card c-problema">
+        <span class="tag">O problema</span>
+        <h3>Todo mundo na cantina ao mesmo tempo</h3>
+        <div class="fila" aria-hidden="true"><i style="height:30px"></i><i style="height:42px"></i><i style="height:36px"></i><i style="height:50px"></i><i style="height:34px"></i><i style="height:46px"></i><i style="height:38px"></i><i class="x" style="height:44px"></i></div>
+        <ul class="lista">
+          <li>No intervalo a fila fica enorme e o tempo é curto.</li>
+          <li>Muita gente desiste ou volta atrasada pra aula.</li>
+          <li>A equipe fica sobrecarregada, anotando pedido e cobrando ao mesmo tempo.</li>
+        </ul>
+      </article>
+
+      <article class="card c-solucao">
+        <div>
+          <span class="tag">A solução</span>
+          <h3>Pede no totem, retira na hora marcada</h3>
+          <ol class="passos">
+            <li><span>Se identifica pela <b>biometria</b>. Sem cartão nem senha, só a comunidade do IFMS.</span></li>
+            <li><span>Escolhe por categoria: lanche, almoço, bebida ou combo, vendo preço e disponibilidade.</span></li>
+            <li><span>Revisa o pedido e vê o total.</span></li>
+            <li><span>Escolhe o horário de retirada.</span></li>
+            <li><span>Recebe o número do pedido.</span></li>
+            <li><span>No horário, vai ao balcão e pega pronto.</span></li>
+          </ol>
+          </div>
+        <div class="ticket" aria-label="Exemplo de ticket: pedido A042, retirada às 12h15">
+          <small>Cantina IFMS PP</small>
+          <div class="num">A042</div>
+          <hr>
+          <div class="l"><span>Retirada</span><b>12h15</b></div>
+          <div class="l"><span>Balcão</span><b>informe o nº</b></div>
+          <div class="bio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0M4 12a8 8 0 0 1 16 0M8 20c1-2 1-4 1-6a3 3 0 0 1 6 0c0 3-.5 5.500-1.500 7M12 14v3"/></svg>
+            digital · acesso ok
+          </div>
+        </div>
+        <div class="painel"><b>Painel da cantina</b>A equipe cadastra preços e controla o estoque. O totem mostra o que está esgotado e cada pedido já desconta do estoque.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2 · Vídeo -->
+  <section class="slide midia" aria-label="Vídeo">
+    <header class="rv">
+      <div>
+        <div class="eyebrow">Demonstração</div>
+        <h2 style="margin-top:.4em">O protótipo funcionando</h2>
+      </div>
+    </header>
+    <div class="moldura rv">
+      <video id="video" controls playsinline preload="metadata" poster="media/poster.jpg" src="media/video.mp4"></video>
+    </div>
+  </section>
+
+  <!-- 3 · Áudio -->
+  <section class="slide midia" aria-label="Áudio">
+    <header class="rv">
+      <div>
+        <div class="eyebrow">Áudio</div>
+        <h2 style="margin-top:.4em">Ouça a ideia em 1min24</h2>
+      </div>
+    </header>
+    <div class="player rv">
+      <button class="play" id="play" aria-label="Tocar áudio">
+        <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4.500" height="16" rx="1.200"/><rect x="13.500" y="4" width="4.500" height="16" rx="1.200"/></svg>
+      </button>
+      <div>
+        <h3>Totem com biometria zera filas na cantina</h3>
+        <div class="onda" id="onda" aria-hidden="true"></div>
+        <div class="barra" id="barra" role="slider" aria-label="Progresso do áudio" tabindex="0"><b id="prog"></b></div>
+        <div class="tempo"><span id="atual">0:00</span><span id="total">1:24</span></div>
+      </div>
+      <audio id="audio" preload="metadata" src="media/audio.mp3"></audio>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav" aria-label="Navegação dos slides">
+  <button class="seta" id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div style="display:flex;gap:22px;align-items:center">
+    <div class="dots" id="dots"></div>
+    <span class="contador" id="contador">1 / 3</span>
+  </div>
+  <button class="seta" id="next" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),n=slides.length,i=0;
+  var dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),cont=document.getElementById('contador');
+  var video=document.getElementById('video'),audio=document.getElementById('audio');
+
+  slides.forEach(function(s,k){
+    var b=document.createElement('button');b.setAttribute('aria-label','Ir para o slide '+(k+1));
+    b.onclick=function(){go(k)};dots.appendChild(b);
+  });
+
+  function go(k){
+    i=Math.max(0,Math.min(n-1,k));
+    deck.style.transform='translateX(-'+(i*100)+'vw)';
+    slides.forEach(function(s,j){s.classList.toggle('ativo',j===i);s.inert=(j!==i)});
+    [].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===i)});
+    prev.disabled=i===0;next.disabled=i===n-1;cont.textContent=(i+1)+' / '+n;
+    if(i!==1)video.pause();
+    if(i!==2&&!audio.paused)audio.pause();
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  prev.onclick=function(){go(i-1)};next.onclick=function(){go(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='VIDEO'&&(e.key===' '||e.key==='k'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')go(i+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+    else if(e.key==='f'&&i===1){video.requestFullscreen&&video.requestFullscreen()}
+  });
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;
+    if(e.target.closest&&e.target.closest('video,.barra'))return;
+    if(Math.abs(d)>70)go(d<0?i+1:i-1);
+  });
+  window.addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(h&&h-1!==i)go(h-1)});
+
+  /* ---- player de áudio ---- */
+  var onda=document.getElementById('onda'),bars=[],N=56;
+  for(var k=0;k<N;k++){
+    var el=document.createElement('i');
+    var h=22+Math.abs(Math.sin(k*.55)*38+Math.sin(k*1.7)*22)+((k*37)%11);
+    el.style.height=Math.min(100,h)+'%';onda.appendChild(el);bars.push(el);
+  }
+  var play=document.getElementById('play'),icoP=document.getElementById('icoPlay'),icoQ=document.getElementById('icoPause');
+  var prog=document.getElementById('prog'),atual=document.getElementById('atual'),total=document.getElementById('total'),barra=document.getElementById('barra');
+  function fmt(t){t=Math.floor(t||0);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+  audio.addEventListener('loadedmetadata',function(){total.textContent=fmt(audio.duration)});
+  play.onclick=function(){audio.paused?audio.play():audio.pause()};
+  audio.addEventListener('play',function(){icoP.style.display='none';icoQ.style.display='';play.setAttribute('aria-label','Pausar áudio')});
+  audio.addEventListener('pause',function(){icoP.style.display='';icoQ.style.display='none';play.setAttribute('aria-label','Tocar áudio')});
+  audio.addEventListener('timeupdate',function(){
+    var p=audio.duration?audio.currentTime/audio.duration:0;
+    prog.style.width=(p*100)+'%';atual.textContent=fmt(audio.currentTime);
+    var on=Math.round(p*N);bars.forEach(function(b,k){b.classList.toggle('on',k<on)});
+    barra.setAttribute('aria-valuenow',Math.round(p*100));
+  });
+  function seek(clientX){var r=barra.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(clientX-r.left)/r.width))*audio.duration}
+  barra.addEventListener('click',function(e){seek(e.clientX)});
+  onda.addEventListener('click',function(e){seek(e.clientX)});
+  barra.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){audio.currentTime+=5;e.stopPropagation()}
+    if(e.key==='ArrowLeft'){audio.currentTime-=5;e.stopPropagation()}
+  });
+
+  var h0=parseInt(location.hash.slice(1),10);go(h0?h0-1:0);
+})();
+</script>
+</body>
+</html>
